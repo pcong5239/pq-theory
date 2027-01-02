@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Strictly tighter two-weight AM-GM collision population potential (5t+4n)/(6nt)",
+  "claim": "Replaces VCVio CollisionPotential's mu_n = (t-n)/n schedule with the two-parameter rational potential mu_n = (5/6)(t/n - 1) + (4/6)(1 - n/t) and exact AM-GM two-weight calibration b_n = sqrt(t * d_n) - d_n/2, a_n = sqrt(t * d_n) - (mu_n + mu_{n+1})/2. Proves nonnegativity, monotonicity in c, boundary vanishing (Phi t 0 0 = 0 and Phi t t c = 0), strict positivity of both weights for all 1 <= n < t, universal growth and stay inequalities for all c : Nat (no c <= n assumption), idle drop Phi t (n+1) c <= Phi t n c, and strict upper-tail improvement (1/a + 5/b)/N < collisionRate t n N for all t >= 20, 17*t <= 20*n < 20*t, N > 0.",
+  "novelty": "Strictly improves the upper-tail collision rate in VCVio.Quantum.Oracle.Compressed.CollisionPotential via a universal AM-GM completing-the-square potential with zero database-size restriction c <= n.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio VCVio/Quantum/Oracle/Compressed/CollisionPotential.lean",
+      "relationship": "Baseline mu_n = (t-n)/n potential with asymptotic constant 7/4."
+    },
+    {
+      "reference": "pq-theory PR #5258",
+      "relationship": "Covers StopBeforeQuery; disjoint module."
+    },
+    {
+      "reference": "pq-theory PR #5257",
+      "relationship": "Covers Merkle batchToSingle; disjoint module."
+    }
+  ],
+  "research_direction": "Tightening Summit T1 compressed-oracle collision potential constants beyond (7t+5)t/(4N).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193/VCVio/Quantum/Oracle/Compressed/CollisionPotential.lean",
+        "title": "VCVio charged population potential for collision detection",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Provides the baseline (t-n)/n potential and collisionRate theorem strictly improved in the upper tail here via (5t+4n)/(6nt).",
+        "priority_evidence": "Pinned Verified-zkEVM/VCVio commit 27feb655b193."
+      }
+    ],
+    "discovery_basis": "Direct optimization of the two-weight collision potential schedule over VCVio.Quantum.Oracle.Compressed.CollisionPotential (zero hits in evidence and open PRs)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quantum-tight-collision-potential-5t4n-amgm.json",
+    "reproduce": "open-agent check research/submissions/quantum-tight-collision-potential-5t4n-amgm.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7106D7698fFeee0eC40F1368ac957295AFF713A1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Closed-form rational potential schedule, all-positive polynomial positivity certificate, universal AM-GM growth/stay/idle proofs, and explicit upper-tail strict inequality against VCVio's collisionRate in Lean 4.36.0."
+  },
+  "limitations": "Establishes the scalar potential certificate and weight positivity; does not re-instantiate the compressed oracle operator assembly."
+}
