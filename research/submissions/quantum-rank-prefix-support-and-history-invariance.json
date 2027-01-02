@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Monotone port-selection support and reflexive-transitive history ordering for rankPrefix",
+  "claim": "Proves on Quantum.QuantumComp.rankPrefix (VCVio.Quantum.Comp.RankPrefix) for arbitrary adaptive quantum programs and ranks n: (1) monotone port-selection support showing that whenever selected1 implies selected2, every arrival branch under selected1 at a port excluded by selected2 has zero linear map; and (2) general reflexive-transitive history-ordering support showing every nonzero branch preserves any relation R respected by localHistory and queryHistory.",
+  "novelty": "Generalizes upstream rankPrefix_zero_eq_of_agree and single-predicate release support to arbitrary ranks n, arbitrary port-selection support, arbitrary preorder history relations, and arbitrary forward-closed invariants.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/Quantum/Comp/RankPrefix.lean",
+      "relationship": "Provides rankPrefix, rankPrefix_zero_eq_of_agree, and rankPrefix_branch_eq_zero_of_released; this proves unselected port vanishing, preorder reachability support, and arbitrary-rank invariant equivalence."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research",
+      "relationship": "Zero overlap with existing PRs targeting RankPrefix."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "Adaptive quantum prefix instrumentation for post-quantum extraction proofs."
+    }
+  ],
+  "research_direction": "Summit T1: Structural properties of adaptive quantum oracle-arrival prefix instruments.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/Quantum/Comp/RankPrefix.lean",
+        "title": "VCVio Quantum/Comp/RankPrefix.lean",
+        "authors": [
+          "VCVio Contributors"
+        ],
+        "relationship": "Defines rankPrefix and its branch/bind equations.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Proves each property by QuantumComp.inductionOn generalizing history and rank, discharging bind sums via DSubInstrument.branch_bind_apply and tsum_zero."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quantum-rank-prefix-support-and-history-invariance.json",
+    "reproduce": "open-agent check research/submissions/quantum-rank-prefix-support-and-history-invariance.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7106D7698fFeee0eC40F1368ac957295AFF713A1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtRankPrefixSupport.result for adaptive quantum query-prefix support and invariance."
+  },
+  "limitations": "Covers finite-dimensional quantum sub-instrument semantics in VCVio."
+}
